@@ -1,0 +1,296 @@
+.dashboard-page {
+    min-height: 100vh;
+    background-color: #000000;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+.dashboard-page ::selection {
+    background-color: rgba(99, 102, 241, 0.3);
+    /* indigo-500/30 */
+}
+
+/* Curve Background */
+.bg-curve-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.bg-curve-svg {
+    width: 100%;
+    min-width: 1200px;
+    opacity: 0.8;
+}
+
+.curve-glow {
+    position: absolute;
+    bottom: -100px;
+    width: 80%;
+    height: 300px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(80px);
+    z-index: -1;
+}
+
+/* Nav */
+.dashboard-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    height: 4rem;
+    /* 16 */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    /* px-6 */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+}
+
+.brand-logo {
+    font-size: 1.25rem;
+    /* xl */
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+}
+
+/* Main Content */
+.dashboard-main {
+    position: relative;
+    z-index: 10;
+    padding-top: 8rem;
+    /* pt-32 */
+    padding-bottom: 5rem;
+    /* pb-20 */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    max-width: 72rem;
+    /* 6xl */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dashboard-headline {
+    font-size: 2.25rem;
+    /* 4xl */
+    font-weight: 700;
+    margin-bottom: 4rem;
+    /* 16 */
+    text-align: center;
+    letter-spacing: -0.025em;
+    line-height: 1;
+}
+
+@media (min-width: 768px) {
+    .dashboard-headline {
+        font-size: 3rem;
+        /* 5xl */
+    }
+}
+
+.headline-gradient {
+    background-image: linear-gradient(to right, white, white, #bfdbfe);
+    /* blue-200 */
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Cards */
+.cards-grid {
+    display: grid;
+    gap: 2rem;
+    width: 100%;
+    max-width: 56rem;
+    /* 4xl */
+}
+
+@media (min-width: 768px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.glass-card {
+    position: relative;
+    border-radius: 1.5rem;
+    /* 3xl */
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.5s ease-out;
+    background-color: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(6px);
+    /* blur-xl */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card:hover {
+    transform: translateY(-0.5rem);
+}
+
+/* Specific Card Styles */
+.card-create:hover {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.15);
+    /* blue glow */
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.card-create.expanded {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 0 50px rgba(59, 130, 246, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.card-join:hover {
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.15);
+    /* purple glow */
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.card-join.expanded {
+    border-color: rgba(18, 150, 251, 0.5);
+    box-shadow: 0 0 50px rgba(47, 72, 234, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.card-dimmed {
+    opacity: 0.5;
+    transform: scale(0.95);
+    filter: blur(2px);
+}
+
+/* Card Content */
+.card-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    transition: transform 0.5s;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+.icon-blue {
+    background-image: linear-gradient(to bottom right, #3b82f6);
+    box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.2);
+}
+
+.icon-purple {
+    background-image: linear-gradient(to bottom right, #057aff);
+    box-shadow: 0 10px 15px -3px rgba(88, 28, 135, 0.2);
+}
+
+/* Forms */
+.form-expand-container {
+    overflow: hidden;
+    transition: all 0.5s;
+    margin-bottom: 0;
+    max-height: 0;
+    opacity: 0;
+}
+
+.form-expand-container.open {
+    max-height: 400px;
+    opacity: 1;
+    margin-bottom: 1.5rem;
+}
+
+.input-glass {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.75rem;
+    /* xl */
+    padding: 0.75rem 1rem;
+    color: white;
+    transition: all 0.15s;
+    outline: none;
+}
+
+.input-glass:focus {
+    border-color: rgba(59, 130, 246, 0.5);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.card-join .input-glass:focus {
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+.btn-glass {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 1rem;
+    /* 2xl */
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.025em;
+    transition: all 0.3s;
+}
+
+.btn-create {
+    background-color: white;
+    color: black;
+}
+
+.btn-create:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.btn-join {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-join:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Footer */
+.dashboard-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    font-size: 0.75rem;
+    color: #71717a;
+    /* zinc-500 */
+}
+
+@media (min-width: 768px) {
+    .dashboard-footer {
+        padding: 0 3rem;
+    }
+}
